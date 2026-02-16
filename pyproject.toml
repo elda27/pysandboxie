@@ -1,0 +1,33 @@
+[project]
+name = "pysandboxie"
+version = "0.1.0"
+description = "Sandboxie wrapper for Python — safe subprocess isolation for LLM agents and developers"
+readme = "README.md"
+authors = [{ name = "elda27", email = "kaz.birdstick@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+# pysandboxie = "pysandboxie:main"
+
+[build-system]
+requires = ["uv_build>=0.9.25,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=9.0.2", "pytest-cov>=7.0.0", "ruff>=0.15.1", "ty>=0.0.17"]
+
+[tool.coverage.run]
+source = ["pysandboxie"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@overload",
+    "\\.\\.\\.",
+]
+exclude_also = ["^\\s*import ", "^\\s*from .+ import "]
+skip_empty = true
